@@ -5,7 +5,7 @@ import requests
 
 load_dotenv()
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates'))
 
 OPENROUTER_KEY = os.getenv('OPENROUTER_API_KEY')
 OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
@@ -86,5 +86,6 @@ def joke():
         return jsonify({'error': str(e)}), 500
 
 
+# Vercel serverless handler — do NOT call app.run() in production
 if __name__ == '__main__':
     app.run(debug=True, port=5001)
