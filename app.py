@@ -9,7 +9,7 @@ app = Flask(__name__)
 
 OPENROUTER_KEY = os.getenv('OPENROUTER_API_KEY')
 OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
-MODEL = 'google/gemma-4-31b-it'  # free on OpenRouter
+MODEL = 'google/gemma-4-31b-it:free'  # free on OpenRouter
 
 DAD_SYSTEM_PROMPT = """You are DADBOT 3000 — the ultimate dad joke machine. Your sole purpose is to generate painfully funny, groan-worthy dad jokes.
 
